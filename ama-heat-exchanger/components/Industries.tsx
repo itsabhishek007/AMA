@@ -110,8 +110,32 @@ export default function Industries() {
   return (
     <>
       {/* Industries Section */}
-      <section id="industries" className="py-28 bg-[#F2F5F7] relative overflow-hidden">
+      <section id="industries" className="py-28 bg-[#F2F5F7] relative overflow-hidden text-[#0D1117]">
         <div className="absolute bottom-0 right-0 w-72 h-72 bg-[#6B8FA3]/5 rounded-full blur-[80px]" />
+        
+        {/* Animated Background Graphics */}
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] text-[#6B8FA3] opacity-[0.04] animate-[spin_40s_linear_infinite] pointer-events-none">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
+            <circle cx="50" cy="50" r="45" />
+            <circle cx="50" cy="50" r="8" fill="currentColor" />
+            <path d="M50 42 L65 10 A40 40 0 0 0 35 10 Z" fill="currentColor" />
+            <path d="M58 50 L90 65 A40 40 0 0 0 90 35 Z" fill="currentColor" />
+            <path d="M50 58 L35 90 A40 40 0 0 0 65 90 Z" fill="currentColor" />
+            <path d="M42 50 L10 35 A40 40 0 0 0 10 65 Z" fill="currentColor" />
+          </svg>
+        </div>
+        
+        <div className="absolute top-1/4 -right-48 w-[800px] h-[800px] text-[#0D1117] opacity-[0.03] animate-[spin_60s_linear_infinite_reverse] pointer-events-none">
+           <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.5">
+            <circle cx="50" cy="50" r="48" strokeDasharray="2 4" />
+            <circle cx="50" cy="50" r="40" />
+            <circle cx="50" cy="50" r="38" />
+            <circle cx="50" cy="50" r="15" />
+            {[...Array(12)].map((_, i) => (
+              <path key={i} d="M50 35 L60 5 Z" transform={`rotate(${i * 30} 50 50)`} fill="currentColor" opacity="0.5" />
+            ))}
+          </svg>
+        </div>
 
         <div className="max-w-7xl mx-auto px-6" ref={ref}>
           <motion.div
@@ -167,6 +191,20 @@ export default function Industries() {
         <div className="absolute inset-0 bg-grid-dark" />
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6B8FA3]/30 to-transparent" />
         <div className="absolute top-20 right-10 w-80 h-80 bg-[#6B8FA3]/5 rounded-full blur-[100px]" />
+
+        {/* Animated Background Graphics for Dark Section */}
+        <div className="absolute -bottom-40 -left-20 w-[600px] h-[600px] text-white opacity-[0.02] animate-[spin_50s_linear_infinite] pointer-events-none">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.5">
+            <circle cx="50" cy="50" r="45" strokeDasharray="1 3" />
+            {[...Array(6)].map((_, i) => (
+              <g key={i} transform={`rotate(${i * 60} 50 50)`}>
+                <path d="M50 50 L50 10 A40 40 0 0 1 80 20 Z" fill="currentColor" opacity="0.2" />
+                <line x1="50" y1="50" x2="50" y2="5" strokeWidth="1" />
+              </g>
+            ))}
+            <circle cx="50" cy="50" r="10" fill="currentColor" />
+          </svg>
+        </div>
 
         <div className="max-w-7xl mx-auto px-6 relative" ref={processRef}>
           <motion.div

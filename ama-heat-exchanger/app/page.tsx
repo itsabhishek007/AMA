@@ -1,25 +1,26 @@
-import Navbar from "@/components/Navbar";
+"use client";
+
 import Hero from "@/components/Hero";
-import About from "@/components/About";
 import Products from "@/components/Products";
+import Gallery from "@/components/Gallery";
 import Industries from "@/components/Industries";
-import Stats from "@/components/Stats";
 import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <main>
-      <Navbar />
+    <motion.main
+      initial={{ opacity: 0, filter: "blur(5px)" }}
+      animate={{ opacity: 1, filter: "blur(0px)" }}
+      transition={{ duration: 0.5 }}
+    >
       <Hero />
-      <About />
-      <Stats />
       <Products />
+      <Gallery />
       <Industries />
       <Testimonials />
       <Contact />
-      <Footer />
-    </main>
+    </motion.main>
   );
 }

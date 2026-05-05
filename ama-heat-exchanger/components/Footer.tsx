@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, Phone, MapPin, Globe, ExternalLink, Share2 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const productLinks = [
   "Shell & Tube Heat Exchanger",
@@ -14,19 +15,14 @@ const productLinks = [
 ];
 
 const companyLinks = [
-  { label: "About Us", href: "#about" },
-  { label: "Industries", href: "#industries" },
-  { label: "Products", href: "#products" },
-  { label: "Contact", href: "#contact" },
-  { label: "Get a Quote", href: "#contact" },
+  { label: "About Us", href: "/about" },
+  { label: "Industries", href: "/industries" },
+  { label: "Products", href: "/products" },
+  { label: "Contact", href: "/contact" },
+  { label: "Get a Quote", href: "/contact" },
 ];
 
 export default function Footer() {
-  const scrollToSection = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
@@ -45,35 +41,38 @@ export default function Footer() {
           <div className="lg:col-span-1 space-y-5">
             {/* Logo */}
             <button onClick={scrollToTop} className="group">
-              <div className="inline-flex">
-                <Image
-                  src="/logo.png"
-                  alt="AMA Heat Exchangers Logo"
-                  width={120}
-                  height={48}
-                  className="object-contain brightness-0 invert"
-                />
+              <div className="flex items-center gap-3">
+                <div className="inline-flex">
+                  <Image
+                    src="/logo.png"
+                    alt="AMA Heat Exchangers Logo"
+                    width={120}
+                    height={48}
+                    className="object-contain brightness-0 invert"
+                  />
+                </div>
+                <span className="font-bold text-xl text-white tracking-tight whitespace-nowrap">Heat Exchangers</span>
               </div>
             </button>
 
             <p className="text-white/45 text-sm leading-relaxed">
               Precision-engineered heat transfer solutions for industrial
               excellence. Manufacturing premium cooling systems since 2010 from
-              Faridabad, Haryana, India.
+              Ballabhgarh, Piyala Rd, Industrial Area, Sikri, Haryana 121102.
             </p>
 
             <div className="space-y-2">
-              <a href="tel:+91XXXXXXXXXX" className="flex items-center gap-2 text-white/50 hover:text-[#6B8FA3] text-sm transition-colors group">
-                <Phone size={13} className="group-hover:scale-110 transition-transform" />
-                <span>+91-XXXXXXXXXX</span>
+              <a href="tel:+919717701871" className="flex items-center gap-2 text-white/50 hover:text-[#6B8FA3] text-sm transition-colors group">
+                <Phone className="w-4 h-4 text-[#6B8FA3]" />
+                <span>+91-9717701871</span>
               </a>
-              <a href="mailto:info@amaheatexchanger.com" className="flex items-center gap-2 text-white/50 hover:text-[#6B8FA3] text-sm transition-colors group">
-                <Mail size={13} className="group-hover:scale-110 transition-transform" />
-                <span>info@amaheatexchanger.com</span>
+              <a href="mailto:sales@amacoolers.com" className="flex items-center gap-2 text-white/50 hover:text-[#6B8FA3] text-sm transition-colors group">
+                <Mail className="w-4 h-4 text-[#6B8FA3]" />
+                <span>sales@amacoolers.com</span>
               </a>
               <div className="flex items-start gap-2 text-white/50 text-sm">
                 <MapPin size={13} className="mt-0.5 flex-shrink-0" />
-                <span>Faridabad, Haryana — 121001, India</span>
+                <span>Ballabhgarh, Piyala Rd, Industrial Area, Sikri, Haryana 121102</span>
               </div>
             </div>
 
@@ -101,12 +100,12 @@ export default function Footer() {
             <ul className="space-y-2">
               {productLinks.map((link) => (
                 <li key={link}>
-                  <button
-                    onClick={() => scrollToSection("#products")}
-                    className="text-white/45 hover:text-[#6B8FA3] text-sm transition-colors text-left"
+                  <Link
+                    href="/products"
+                    className="block text-white/45 hover:text-[#6B8FA3] text-sm transition-colors text-left"
                   >
                     {link}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -118,12 +117,12 @@ export default function Footer() {
             <ul className="space-y-2">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-white/45 hover:text-[#6B8FA3] text-sm transition-colors"
+                  <Link
+                    href={link.href}
+                    className="block text-white/45 hover:text-[#6B8FA3] text-sm transition-colors"
                   >
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -133,12 +132,12 @@ export default function Footer() {
               <ul className="space-y-1.5">
                 {["Steel Mills", "Paper Mills", "Energy Plants", "Compressors", "CNC Machines"].map((ind) => (
                   <li key={ind}>
-                    <button
-                      onClick={() => scrollToSection("#industries")}
-                      className="text-white/45 hover:text-[#6B8FA3] text-sm transition-colors"
+                    <Link
+                      href="/industries"
+                      className="block text-white/45 hover:text-[#6B8FA3] text-sm transition-colors"
                     >
                       {ind}
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -151,13 +150,13 @@ export default function Footer() {
             <p className="text-white/45 text-sm mb-4 leading-relaxed">
               Ready to optimize your cooling systems? Our engineers are standing by.
             </p>
-            <button
-              onClick={() => scrollToSection("#contact")}
-              className="btn-primary w-full justify-center mb-6"
+            <Link
+              href="/contact"
+              className="btn-primary w-full justify-center mb-6 inline-flex"
             >
               <span>Request Quote</span>
               <ArrowUpRight size={14} />
-            </button>
+            </Link>
 
             {/* Business details */}
             <div className="bg-white/5 rounded-xl p-4 border border-white/10 space-y-2">
@@ -188,7 +187,7 @@ export default function Footer() {
         <div className="py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/30 text-xs">
             © {new Date().getFullYear()} AMA Heat Exchangers. All rights reserved.
-            Faridabad, Haryana, India.
+            Ballabhgarh, Piyala Rd, Industrial Area, Sikri, Haryana 121102.
           </p>
           <div className="flex items-center gap-6 text-xs text-white/30">
             <button className="hover:text-white/60 transition-colors">Privacy Policy</button>

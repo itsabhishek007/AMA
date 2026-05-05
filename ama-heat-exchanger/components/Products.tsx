@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { ArrowRight, ChevronRight, Wrench, Thermometer, Wind, Zap, Settings, Cpu } from "lucide-react";
+import Image from "next/image";
 
 const products = [
   {
@@ -11,6 +12,7 @@ const products = [
     category: "Heat Exchangers",
     icon: Thermometer,
     color: "#6B8FA3",
+    image: "/products/shellandtube-new.jpg",
     tagline: "Maximum heat transfer efficiency",
     description:
       "Industrial-grade shell and tube heat exchangers designed for high-pressure, high-temperature applications. Engineered with precision for steel mills, power plants, and chemical industries.",
@@ -24,6 +26,7 @@ const products = [
     category: "Oil Coolers",
     icon: Wrench,
     color: "#0F2240",
+    image: "/products/product-39.jpg",
     tagline: "Protect your hydraulic systems",
     description:
       "Air and water-cooled oil coolers for hydraulic power packs and industrial machinery. Prevents overheating and extends equipment life with superior cooling performance.",
@@ -37,6 +40,7 @@ const products = [
     category: "Compressor Cooling",
     icon: Wind,
     color: "#1A3A6B",
+    image: "/products/product-41.jpg",
     tagline: "Optimized compressor performance",
     description:
       "Specialized cooling solutions for screw compressors, reciprocating compressors, and gearboxes. Maintains optimal operating temperatures for peak performance.",
@@ -50,6 +54,7 @@ const products = [
     category: "Oil Coolers",
     icon: Wind,
     color: "#2A6B4A",
+    image: "/products/product-27.jpg",
     tagline: "Air-cooled industrial solutions",
     description:
       "High-efficiency air blast coolers for applications where water cooling is impractical. Ideal for mobile equipment and remote industrial locations.",
@@ -63,6 +68,7 @@ const products = [
     category: "Specialty Coolers",
     icon: Zap,
     color: "#6B2A6B",
+    image: "/products/product-45.jpg",
     tagline: "12V/24V mobile applications",
     description:
       "Compact oil coolers fitted with 12V or 24V DC fans designed for mobile trucks, agricultural machinery, and off-road equipment where AC power is unavailable.",
@@ -76,6 +82,7 @@ const products = [
     category: "Custom",
     icon: Settings,
     color: "#8B1A1A",
+    image: "/products/product-46.jpg",
     tagline: "Engineered to your specifications",
     description:
       "Bespoke heat exchanger solutions designed and manufactured to your exact requirements. From unique geometries to special materials, we engineer what you need.",
@@ -208,10 +215,23 @@ function ProductCard({
     >
       {/* Badge */}
       {product.badge && (
-        <div className="absolute top-4 right-4 z-10">
-          <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#6B8FA3]/10 text-[#6B8FA3] border border-[#6B8FA3]/20">
+        <div className="absolute top-4 right-4 z-20">
+          <span className="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full bg-[#6B8FA3] text-white border border-[#6B8FA3]/20 shadow-sm">
             {product.badge}
           </span>
+        </div>
+      )}
+
+      {/* Product Image */}
+      {product.image && (
+        <div className="relative w-full h-56 overflow-hidden bg-[#F2F5F7]">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
         </div>
       )}
 

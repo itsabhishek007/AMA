@@ -8,21 +8,21 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Address",
-    value: "Faridabad, Haryana — 121001, India",
+    value: "Ballabhgarh, Piyala Rd, Industrial Area, Sikri, Haryana 121102",
     color: "#6B8FA3",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+91-XXXXXXXXXX",
-    href: "tel:+91XXXXXXXXXX",
+    value: "+91-9717701871",
+    href: "tel:+919717701871",
     color: "#0F2240",
   },
   {
     icon: Mail,
     label: "Email",
-    value: "info@amaheatexchanger.com",
-    href: "mailto:info@amaheatexchanger.com",
+    value: "sales@amacoolers.com",
+    href: "mailto:sales@amacoolers.com",
     color: "#6B8FA3",
   },
   {

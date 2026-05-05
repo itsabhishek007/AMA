@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Award, CheckCircle2, Play } from "lucide-react";
+import Link from "next/link";
 
 const floatingBadges = [
   { label: "ISO Certified", icon: "🏆", delay: 0 },
@@ -36,11 +37,6 @@ export default function Hero() {
     window.addEventListener("mousemove", handleMouse);
     return () => window.removeEventListener("mousemove", handleMouse);
   }, []);
-
-  const scrollToSection = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section
@@ -146,20 +142,20 @@ export default function Hero() {
                 transition={{ delay: 0.55, duration: 0.6 }}
                 className="flex flex-wrap gap-4"
               >
-                <button
-                  onClick={() => scrollToSection("#contact")}
+                <Link
+                  href="/contact"
                   className="btn-primary"
                 >
                   <span>Get a Quote</span>
                   <ArrowRight size={16} />
-                </button>
-                <button
-                  onClick={() => scrollToSection("#products")}
+                </Link>
+                <Link
+                  href="/products"
                   className="btn-outline-white"
                 >
                   <Play size={14} className="fill-current" />
                   <span>View Products</span>
-                </button>
+                </Link>
               </motion.div>
 
               {/* Stats row */}
@@ -275,13 +271,13 @@ export default function Hero() {
           transition={{ delay: 1.5 }}
           className="flex justify-center pb-8"
         >
-          <button
-            onClick={() => scrollToSection("#about")}
+          <Link
+            href="/about"
             className="flex flex-col items-center gap-2 text-white/30 hover:text-white/60 transition-colors"
           >
-            <span className="text-xs tracking-widest uppercase font-medium">Scroll</span>
+            <span className="text-xs tracking-widest uppercase font-medium">Discover</span>
             <div className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent" />
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>

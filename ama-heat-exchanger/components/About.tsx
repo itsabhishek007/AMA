@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Shield, Zap, Users, Award, TrendingUp, CheckCircle } from "lucide-react";
+import Image from "next/image";
 
 const values = [
   {
@@ -29,19 +30,21 @@ const values = [
 
 const highlights = [
   "Manufacturer & Supplier",
-  "Sole Proprietorship firm",
+  "Sole Proprietorship Firm",
   "Established in 2010",
-  "Faridabad, Haryana, India",
-  "GST Registered",
-  "Import & Export enabled",
-  "11–25 skilled employees",
-  "Annual turnover ₹1.5–5 Cr",
+  "Ballabhgarh, Piyala Rd, Sikri, Haryana 121102",
+  "GST Registered (Oct 2020)",
+  "IEC (Import & Export) Registered",
+  "11–25 Skilled Employees",
+  "Annual Turnover ₹1.5 – 5 Crore",
+  "Phone: +91-9717701871",
+  "Email: sales@amacoolers.com",
 ];
 
 const certifications = [
-  { name: "Quality Assured", sub: "All products tested" },
-  { name: "GST Certified", sub: "Registered business" },
-  { name: "IEC Registered", sub: "Import / Export" },
+  { name: "GST Certified", sub: "Registered Oct 2020" },
+  { name: "IEC Registered", sub: "Import / Export Code" },
+  { name: "IndiaMART Verified", sub: "4.8★ Rated Supplier" },
 ];
 
 export default function About() {
@@ -82,16 +85,18 @@ export default function About() {
           </motion.div>
           <motion.div variants={itemVariants} className="space-y-5">
             <p className="text-[#0D1117]/60 text-lg leading-relaxed">
-              Founded in 2010, AMA Heat Exchangers has grown into a trusted name in
-              industrial cooling solutions. Based in Faridabad, Haryana, we are
-              dedicated to manufacturing a superb quality assortment of heat transfer
-              products for industries across India.
+              Founded in 2010, AMA Heat Exchangers is a trusted manufacturer and
+              supplier of premium industrial cooling solutions. Based in
+              Ballabhgarh, Piyala Rd, Industrial Area, Sikri, Haryana 121102,
+              we are a GST & IEC registered sole proprietorship firm dedicated
+              to serving industries across India.
             </p>
             <p className="text-[#0D1117]/60 leading-relaxed">
-              Our philosophy is simple: deliver only the best quality-tested products
-              by utilizing premium raw materials and strict quality control processes.
-              From hydraulic oil coolers to custom shell-and-tube heat exchangers, we
-              engineer solutions that last.
+              Led by CEO <strong>Sahar Bano Gautam</strong>, our team of 11–25 skilled
+              engineers and technicians manufactures high-performance heat
+              exchangers using only the finest raw materials — ensuring
+              low maintenance, long service life, and peak thermal efficiency
+              for every application.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               {certifications.map((cert) => (
@@ -156,42 +161,28 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Visual card */}
+          {/* Visual card - Now using real product photo */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.5, duration: 0.8 }}
             className="relative"
           >
-            <div className="relative bg-[#0D1117] rounded-2xl p-8 overflow-hidden">
-              <div className="absolute inset-0 bg-grid-dark opacity-60" />
-              <div className="relative z-10">
-                <div className="text-[#6B8FA3] text-xs font-bold tracking-widest uppercase mb-3">
-                  Our Manufacturing Specialties
+            <div className="relative aspect-[4/5] sm:aspect-square lg:aspect-auto lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl group">
+              <Image
+                src="/about-company.jpg"
+                alt="AMA Heat Exchangers Products"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117]/80 via-transparent to-transparent" />
+              <div className="absolute bottom-6 left-6 right-6 z-10">
+                <div className="text-[#6B8FA3] text-xs font-bold tracking-widest uppercase mb-2">
+                  Manufacturing Excellence
                 </div>
-                <div className="space-y-3">
-                  {[
-                    { label: "Oil Coolers for Hydraulic Systems", pct: 95 },
-                    { label: "Compressor Oil Coolers", pct: 90 },
-                    { label: "Shell & Tube Heat Exchangers", pct: 88 },
-                    { label: "Custom Industrial Solutions", pct: 85 },
-                  ].map((item) => (
-                    <div key={item.label}>
-                      <div className="flex justify-between items-center mb-1.5">
-                        <span className="text-white/70 text-xs">{item.label}</span>
-                        <span className="text-[#6B8FA3] text-xs font-bold">{item.pct}%</span>
-                      </div>
-                      <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={isInView ? { width: `${item.pct}%` } : {}}
-                          transition={{ delay: 0.8, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                          className="h-full bg-gradient-to-r from-[#6B8FA3] to-[#87A8BB] rounded-full"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <h4 className="text-white font-bold text-lg">
+                  State-of-the-art cooling solutions for diverse industrial applications.
+                </h4>
               </div>
             </div>
           </motion.div>
